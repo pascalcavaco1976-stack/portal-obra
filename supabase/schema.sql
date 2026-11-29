@@ -170,6 +170,20 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
+-- Permissões base: só utilizadores com login. Quem não tem login (anon)
+-- não acede a nenhuma tabela. As linhas visíveis são decididas pela RLS.
+-- ---------------------------------------------------------------------
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on
+  public.perfis, public.obras, public.obra_acessos, public.fases, public.atualizacoes,
+  public.decisoes, public.pagamentos, public.documentos, public.perguntas
+  to authenticated;
+revoke all on
+  public.perfis, public.obras, public.obra_acessos, public.fases, public.atualizacoes,
+  public.decisoes, public.pagamentos, public.documentos, public.perguntas
+  from anon;
+
+-- ---------------------------------------------------------------------
 -- Row Level Security
 -- ---------------------------------------------------------------------
 alter table public.perfis       enable row level security;
